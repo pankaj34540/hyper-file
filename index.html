@@ -3,32 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure File Verification</title>
+    <title>Verifying...</title>
     <style>
-        body { background-color: #121212; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 20px; text-align: center; }
-        h2 { margin-bottom: 20px; color: #ffeb3b; }
+        body { background-color: #000; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
+        
+        .loader {
+            border: 5px solid #333;
+            border-top: 5px solid #0088cc;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
         .btn { 
-            background: linear-gradient(45deg, #0088cc, #005f8f); 
-            border: none; padding: 15px 40px; 
+            background: #0088cc; border: none; padding: 15px 40px; 
             color: #fff; font-weight: bold; font-size: 18px; 
             border-radius: 50px; text-decoration: none; 
-            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.4);
-            margin-top: 20px; display: inline-block;
+            margin-top: 20px; display: inline-block; cursor: pointer;
         }
-        p { color: #ccc; margin-top: 15px; font-size: 14px; max-width: 300px; line-height: 1.5; }
+
+        .note { color: #ffeb3b; margin-top: 20px; font-size: 14px; padding: 0 20px; }
     </style>
 </head>
 <body>
-    <h2>🔒 Access Verification</h2>
-    <p>File download karne ke liye niche button par click karein aur Ad verify karein.</p>
+
+    <div class="loader"></div>
+    <h3>Secure Verification</h3>
+    <p>Click below to verify & auto-start bot.</p>
     
-    <a href="#" id="verifyBtn" class="btn">Unlock & Download File</a>
+    <div id="btnContainer">
+        <a href="#" id="verifyBtn" class="btn">Unlock Now</a>
+    </div>
+
+    <p class="note">
+        ⚠️ <b>Important:</b><br>
+        Button dabane ke baad agar Ad khule, to <b>Back button</b> dabayein ya <b>Telegram</b> open karein.
+    </p>
 
     <script>
-        // --- YOUR DETAILS (ALREADY SET) ---
+        // --- DETAILS ---
         const ADSTERRA_LINK = "https://www.effectivegatecpm.com/iduvjuvi9x?key=4b24ffa0b6a5ee03ee0e7e3b130ac2a1"; 
         const BOT_USERNAME = "hyper_filestore_robot"; 
-        // ----------------------------------
+        // --------------
 
         const urlParams = new URLSearchParams(window.location.search);
         const fileID = urlParams.get('token'); 
@@ -36,19 +56,22 @@
         document.getElementById('verifyBtn').onclick = function(e) {
             e.preventDefault();
             
-            // Check agar link mein token nahi hai
-            if(!fileID) { 
-                alert("Error: Link invalid hai. Bot se dobara start karein."); 
-                return; 
-            }
+            if(!fileID) { alert("Error: Invalid Link"); return; }
 
-            // 1. Adsterra Link naye tab mein khulega
+            // 1. Adsterra Link ko naye tab me kholo
             window.open(ADSTERRA_LINK, '_blank');
 
-            // 2. Wapas Bot par redirect (1 second baad)
+            // 2. Magic Line: Seedha Telegram App kholne ki koshish (Auto-Start)
+            // Hum thoda delay denge taki browser block na kare
+            setTimeout(function() {
+                // Ye Deep Link hai, ye browser skip karke App kholta hai
+                window.location.href = `tg://resolve?domain=${BOT_USERNAME}&start=verified_${fileID}`;
+            }, 500); 
+
+            // 3. Fallback: Agar upar wala fail ho jaye to normal link try karo (Backup)
             setTimeout(function() {
                 window.location.href = `https://t.me/${BOT_USERNAME}?start=verified_${fileID}`;
-            }, 1000); 
+            }, 1500);
         };
     </script>
 </body>
