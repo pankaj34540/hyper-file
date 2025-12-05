@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure File Verification</title>
+    <style>
+        body { background-color: #121212; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; padding: 20px; text-align: center; }
+        h2 { margin-bottom: 20px; color: #ffeb3b; }
+        .btn { 
+            background: linear-gradient(45deg, #0088cc, #005f8f); 
+            border: none; padding: 15px 40px; 
+            color: #fff; font-weight: bold; font-size: 18px; 
+            border-radius: 50px; text-decoration: none; 
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.4);
+            margin-top: 20px; display: inline-block;
+        }
+        p { color: #ccc; margin-top: 15px; font-size: 14px; max-width: 300px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <h2>🔒 Access Verification</h2>
+    <p>File download karne ke liye niche button par click karein aur Ad verify karein.</p>
+    
+    <a href="#" id="verifyBtn" class="btn">Unlock & Download File</a>
+
+    <script>
+        // --- YOUR DETAILS (ALREADY SET) ---
+        const ADSTERRA_LINK = "https://www.effectivegatecpm.com/iduvjuvi9x?key=4b24ffa0b6a5ee03ee0e7e3b130ac2a1"; 
+        const BOT_USERNAME = "hyper_filestore_robot"; 
+        // ----------------------------------
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const fileID = urlParams.get('token'); 
+
+        document.getElementById('verifyBtn').onclick = function(e) {
+            e.preventDefault();
+            
+            // Check agar link mein token nahi hai
+            if(!fileID) { 
+                alert("Error: Link invalid hai. Bot se dobara start karein."); 
+                return; 
+            }
+
+            // 1. Adsterra Link naye tab mein khulega
+            window.open(ADSTERRA_LINK, '_blank');
+
+            // 2. Wapas Bot par redirect (1 second baad)
+            setTimeout(function() {
+                window.location.href = `https://t.me/${BOT_USERNAME}?start=verified_${fileID}`;
+            }, 1000); 
+        };
+    </script>
+</body>
+</html>
